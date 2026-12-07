@@ -1380,7 +1380,7 @@
                       },
                       {
                         "PK": "drugs",
-                        "name": "Drugs",
+                        "name": "Drugs + Alcohol",
                         "description": "This filter contains sites that legally and illegally sell drugs, alcohol, tobacco and vape products.",
                         "sources": [],
                         "status": 0

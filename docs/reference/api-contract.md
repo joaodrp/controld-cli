@@ -261,7 +261,7 @@ From the `filters` guide's "Filter Name to Filter PK Mapping" table:
 | `fakenews` | Clickbait |
 | `cryptominers` | Crypto |
 | `dating` | Dating |
-| `drugs` | Drugs |
+| `drugs` | Drugs + Alcohol |
 | `ddns` | Dynamic DNS |
 | `filehost` | File Hosting |
 | `gambling` | Gambling |
