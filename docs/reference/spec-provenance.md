@@ -11,11 +11,16 @@ Control D publish no downloadable spec. The file their docs load is permission-g
 /controld/api-next/v2/branches/1.0/apis/control-d.json  -> 403
 ```
 
-But **every rendered reference page embeds the complete spec** in its payload, at
-`.data.api.schema`. `fetch-spec.sh` enumerates the endpoint pages from the docs sidebar and extracts it.
+But **every rendered reference page embeds its reduced OpenAPI schema** in its payload, at
+`.data.api.schema`. `fetch-spec.sh` enumerates the endpoint pages from the docs sidebar, fetches
+them all, and merges them into a single deterministic document.
 
-**Why we trust it:** all **55 endpoint pages ship a byte-identical spec** (SHA-256 over canonicalised
-JSON). The script asserts this every run: a stale page fails the fetch instead of corrupting the spec.
+**Why we trust it:** `fetch-spec.sh` asserts every run that shared top-level metadata (`openapi`,
+`info`, `servers`, `security`) is byte-identical across all **55 endpoint pages**, that each page
+contains its declared path and method without duplicates or undeclared extras, that any
+overlapping tags or components agree, and that no previously vendored operations disappeared
+without `--allow-removals`. Because each page carries only its own operation, a single-page
+operation change with matching metadata passes the merge and is caught by the weekly CI diff.
 
 **Rejected sources:** `controld-mcp`'s spec (third-party *reconstruction*), `llms.txt` (lists 5 of 46),
 `sitemap.xml` (lists 6).

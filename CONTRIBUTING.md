@@ -43,17 +43,18 @@ CONTROLD_LIVE_TESTS=1 cargo test --test live
 
 ## The API spec
 
-Control D publish no downloadable OpenAPI spec, but every rendered docs page embeds it.
-[`scripts/fetch-spec.sh`](scripts/fetch-spec.sh) extracts it and asserts all endpoint pages
-ship a byte-identical copy:
+Control D publish no downloadable OpenAPI spec, but every rendered docs page embeds its
+reduced schema. [`scripts/fetch-spec.sh`](scripts/fetch-spec.sh) fetches all endpoint pages,
+merges them deterministically, and asserts their shared metadata and overlapping definitions
+agree:
 
 ```console
 $ ./scripts/fetch-spec.sh
 ==> Fetching reference sidebar
 ==> Found 55 endpoint pages
 ==> Fetching all endpoint pages
-==> Extracting and cross-verifying embedded spec
-    all 55 pages agree (sha256 11e761c6c9ae66d4)
+==> Merging and cross-verifying embedded schemas
+    merged 55 pages cleanly (sha256 8f4d6ae9d17bd54c)
     40 paths, 55 operations
 ==> Unchanged (matches docs/reference/controld-openapi.json)
 ```
